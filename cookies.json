@@ -1213,5 +1213,20 @@
   "lat": 25.795969,
   "lon": -80.129323,
   "id": "nmy54hekcjc"
+ },
+ {
+  "name": "Love Life Cafe",
+  "location": "2616 NW 5th Ave, Miami, FL 33127",
+  "city": "Other",
+  "score": 0.5,
+  "thickness": "Thick",
+  "radius": "Big, but not worth it",
+  "bake": "More like bread than a cookie",
+  "base": "Base was so bad",
+  "chocolate": "Really not great",
+  "comments": "This was actually so bad - tastes like dog food. My smoothie was good though",
+  "lat": 25.801476,
+  "lon": -80.203268,
+  "id": "nmy54jze2yi"
  }
 ]
