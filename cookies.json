@@ -1243,5 +1243,20 @@
   "lat": 10.557939,
   "lon": -84.458985,
   "id": "nmy54o31dx0"
+ },
+ {
+  "name": "Circus Cooperative Cafe",
+  "location": "Cambridge, MA",
+  "city": "31 Putnam Ave, Cambridge, MA 02139",
+  "score": 5,
+  "thickness": "Considderably thick",
+  "radius": "A big one",
+  "bake": "Way too dry",
+  "base": "Base has little flavor but a touch of cinnamon?",
+  "chocolate": "Need more chocolate, when I get it it’s good",
+  "comments": "Had some good base elements but way too dry for me. Need more chocolate too.",
+  "lat": 42.368957,
+  "lon": -71.113676,
+  "id": "nmy54r36o93"
  }
 ]
