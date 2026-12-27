@@ -841,8 +841,8 @@
  },
  {
   "name": "Under the Mango Tree",
-  "location": "Under the Mango Tree",
-  "city": "Other",
+  "location": "737 5th St, Miami Beach, FL 33139",
+  "city": "Miami",
   "score": 5,
   "thickness": "Not thin but not thick",
   "radius": "Small but not too small",
@@ -850,8 +850,8 @@
   "base": "Tastes healthy",
   "chocolate": "",
   "comments": "Definitely a 'healthy' cookie - but not bad!",
-  "lat": 18.1838987,
-  "lon": 102.6631314,
+  "lat": 25.774548,
+  "lon": -80.135368,
   "id": "c057"
  },
  {
