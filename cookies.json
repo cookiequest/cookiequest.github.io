@@ -1198,5 +1198,20 @@
   "lat": 25.7998023,
   "lon": -80.1914511,
   "id": "nmy54bekfog"
+ },
+ {
+  "name": "Boulan South Beach",
+  "location": "2000 Collins Ave, Miami Beach, FL 33139",
+  "city": "Miami",
+  "score": 6.8,
+  "thickness": "I'd say thick",
+  "radius": "A good size",
+  "bake": "Was quite dry - any potential for a gooey center that did not deliver",
+  "base": "Taste was fine - nothing bad, nothing outstanding",
+  "chocolate": "Filled with chocolate! Chocolate was decent but not my favorite",
+  "comments": "Cosme dipped his in his flat white and it made a hugeee difference. Took this good from the 6 range to 8, but I have to leave my rating based on the cookie itself",
+  "lat": 25.795969,
+  "lon": -80.129323,
+  "id": "nmy54hekcjc"
  }
 ]
