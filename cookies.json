@@ -1183,5 +1183,20 @@
   "lat": 25.798437,
   "lon": -80.19883,
   "id": "nmy546rukc2"
+ },
+ {
+  "name": "Ligers",
+  "location": "180 NE 24th St, Miami, FL 33137",
+  "city": "Miami",
+  "score": 9.5,
+  "thickness": "",
+  "radius": "",
+  "bake": "",
+  "base": "",
+  "chocolate": "",
+  "comments": "",
+  "lat": 25.7998023,
+  "lon": -80.1914511,
+  "id": "nmy54bekfog"
  }
 ]
