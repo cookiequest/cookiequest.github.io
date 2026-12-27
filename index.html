@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GG's Cookie Quest</title>
+<title>Chip Ratio</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <style>
@@ -36,7 +36,8 @@ body.dark-mode{
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;height:100%;background:var(--cream);color:var(--ink);font-family:'Nunito',sans-serif;overflow:hidden;transition:background .25s,color .25s;}
 
-.app{display:grid;grid-template-columns:400px 1fr;height:100vh;}
+.app{display:flex;flex-direction:column;height:100vh;}
+.stage{position:relative;flex:1;min-height:0;}
 @media (max-width:860px){
   .app{display:flex;flex-direction:column;height:100vh;height:100dvh;position:relative;overflow:hidden;touch-action:none;}
   html{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;}
@@ -44,30 +45,30 @@ html,body{margin:0;padding:0;height:100%;background:var(--cream);color:var(--ink
     height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;
     position:fixed;top:0;left:0;right:0;bottom:0;width:100%;
   }
-  #map{position:relative;z-index:1;flex:1;min-height:0;width:100%;order:2;overflow:hidden;touch-action:none;}
+  .stage{order:2;overflow:hidden;touch-action:none;}
+  #map{overflow:hidden;touch-action:none;}
   .list{ touch-action:pan-y; -webkit-overflow-scrolling:touch; }
 }
 
-/* ---------- SIDEBAR ---------- */
-.sidebar{
+/* ---------- TOP BAR ---------- */
+.topbar{
   background:var(--cream);
-  border-right:1px solid var(--line);
-  display:flex;flex-direction:column;
-  height:100vh;
+  border-bottom:1px solid var(--line);
+  position:relative;
   transition:background .25s;
 }
 @media (max-width:860px){
-  .sidebar{
-    position:static;height:auto;width:100%;
-    border-right:none;border-bottom:1px solid var(--line);
+  .topbar{
+    width:100%;
     flex:0 0 auto;order:1;
     display:block;
   }
 }
 
 .list-drawer{
-  display:flex;flex-direction:column;flex:1;min-height:0;
+  display:flex;flex-direction:column;min-height:0;
 }
+.drawer-head,.side-tab{display:none;}
 @media (max-width:860px){
   .list-drawer{
     position:fixed;left:0;right:0;bottom:0;top:auto;
@@ -221,6 +222,57 @@ html,body{margin:0;padding:0;height:100%;background:var(--cream);color:var(--ink
   letter-spacing:.03em;
 }
 
+/* ---------- DESKTOP: header across the top, list slides out from the side ---------- */
+@media (min-width:861px){
+  :root{--drawer-w:380px;}
+  .topbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;padding:12px 24px;}
+  .brand{padding:0;border:none;flex:0 0 auto;}
+  .brand h1{font-size:26px;margin:0 0 2px 0;}
+  .brand p{max-width:none;font-size:12.5px;}
+  .stats-row{border:none;flex:0 0 auto;}
+  .stat{flex:0 0 auto;padding:2px 16px;}
+  .stat .num{font-size:19px;}
+  .stat .lbl{max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .controls{padding:0;border:none;flex:1 1 340px;min-width:0;flex-wrap:nowrap;}
+  .controls input{flex:1.4 1 130px;min-width:0;}
+  .controls select{flex:1 1 110px;min-width:0;}
+  .theme-toggle{position:static;flex:0 0 auto;}
+
+  .list-drawer{
+    position:absolute;top:0;left:0;bottom:0;
+    width:var(--drawer-w);max-width:90%;
+    background:var(--cream);
+    box-shadow:6px 0 24px rgba(0,0,0,0.3);
+    z-index:20;
+    transform:translateX(-100%);
+    visibility:hidden;
+    transition:transform .3s ease, visibility 0s linear .3s;
+  }
+  body.list-open .list-drawer{transform:translateX(0);visibility:visible;transition:transform .3s ease, visibility 0s;}
+  .drawer-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 18px 12px 24px;border-bottom:1px solid var(--line);flex:0 0 auto;
+    font-family:'Baloo 2',cursive;font-weight:700;font-size:20px;
+  }
+  .drawer-head button{
+    width:30px;height:30px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--ink-soft);color:var(--ink);font-size:18px;line-height:1;
+  }
+  .side-tab{
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:30;
+    padding:14px 8px;border:none;border-radius:0 12px 12px 0;cursor:pointer;
+    background:var(--butter);color:#fff;
+    box-shadow:0 4px 14px rgba(0,0,0,0.35);
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:12px;
+    transition:left .3s ease;
+  }
+  .side-tab svg{width:16px;height:16px;transition:transform .3s ease;}
+  .side-tab span{writing-mode:vertical-rl;letter-spacing:.1em;text-transform:uppercase;}
+  body.list-open .side-tab{left:min(var(--drawer-w), 90%);}
+  body.list-open .side-tab svg{transform:rotate(180deg);}
+}
+
 /* ---------- COOKIE MARKERS (shared look for map pins + sidebar stamps) ---------- */
 .cookie-face{
   position:relative;
@@ -257,7 +309,7 @@ html,body{margin:0;padding:0;height:100%;background:var(--cream);color:var(--ink
 }
 
 /* ---------- MAP ---------- */
-#map{width:100%;height:100vh;background:#5C4326;position:relative;}
+#map{position:absolute;inset:0;z-index:1;background:#5C4326;}
 .leaflet-tile-pane{ filter: var(--map-filter); transition:filter .3s; }
 .map-water-tint{
   position:absolute;inset:0;z-index:399;pointer-events:none;
@@ -339,19 +391,10 @@ html,body{margin:0;padding:0;height:100%;background:var(--cream);color:var(--ink
 <body>
 <div class="app">
 
-  <div class="sidebar">
+  <header class="topbar">
     <div class="brand">
-      <h1>GG'S <span>COOKIE QUEST</span></h1>
+      <h1>CHIP <span>RATIO</span></h1>
       <p>Cookies rated on thickness, radius, bake, base &amp; chocolate ratio.</p>
-
-      <div class="theme-toggle" id="themeToggle">
-        <button id="lightBtn" title="Light mode" aria-label="Light mode">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="4.2" y1="4.2" x2="5.9" y2="5.9"/><line x1="18.1" y1="18.1" x2="19.8" y2="19.8"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.2" y1="19.8" x2="5.9" y2="18.1"/><line x1="18.1" y1="5.9" x2="19.8" y2="4.2"/></svg>
-        </button>
-        <button id="darkBtn" title="Dark mode" aria-label="Dark mode">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-      </div>
     </div>
 
     <div class="stats-row" id="statsRow"></div>
@@ -368,7 +411,21 @@ html,body{margin:0;padding:0;height:100%;background:var(--cream);color:var(--ink
       </select>
     </div>
 
+    <div class="theme-toggle" id="themeToggle">
+        <button id="lightBtn" title="Light mode" aria-label="Light mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="4.2" y1="4.2" x2="5.9" y2="5.9"/><line x1="18.1" y1="18.1" x2="19.8" y2="19.8"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.2" y1="19.8" x2="5.9" y2="18.1"/><line x1="18.1" y1="5.9" x2="19.8" y2="4.2"/></svg>
+        </button>
+        <button id="darkBtn" title="Dark mode" aria-label="Dark mode">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+  </header>
+
+  <div class="stage">
+    <div id="map"><div class="map-water-tint" id="mapTint"></div></div>
+
     <div class="list-drawer">
+      <div class="drawer-head"><span>All the cookies</span><button type="button" id="drawerClose" aria-label="Close list">&times;</button></div>
       <div class="drawer-handle" id="drawerHandle">
         <div class="handle-bar"></div>
       </div>
@@ -377,9 +434,12 @@ html,body{margin:0;padding:0;height:100%;background:var(--cream);color:var(--ink
 
       <div class="footer-note">RUBRIC: THICKNESS · RADIUS · BAKE · BASE · CHOCOLATE RATIO</div>
     </div>
-  </div>
 
-  <div id="map"><div class="map-water-tint" id="mapTint"></div></div>
+    <button class="side-tab" id="sideTab" aria-label="Show cookie list">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <span>Cookie list</span>
+    </button>
+  </div>
   <button class="mobile-tab" id="mobileTab" aria-label="Show list">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
@@ -584,6 +644,10 @@ if(drawerHandle){
     setListOpen(!document.body.classList.contains('list-open'));
   });
 }
+const sideTab = document.getElementById('sideTab');
+if(sideTab) sideTab.addEventListener('click', () => setListOpen(!document.body.classList.contains('list-open')));
+const drawerClose = document.getElementById('drawerClose');
+if(drawerClose) drawerClose.addEventListener('click', () => setListOpen(false));
 window.addEventListener('resize', () => map.invalidateSize());
 
 // ---- add/edit-cookie modal + persistent storage ----
