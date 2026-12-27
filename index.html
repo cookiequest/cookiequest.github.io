@@ -400,7 +400,7 @@ html,body{margin:0;padding:0;height:100%;background:var(--cream);color:var(--ink
     <div class="stats-row" id="statsRow"></div>
 
     <div class="controls">
-      <input type="text" id="searchBox" placeholder="Search a spot…">
+      <input type="text" id="searchBox" placeholder="Search name, city, or notes…">
       <select id="citySelect">
         <option value="all">All Cities</option>
       </select>
@@ -570,9 +570,12 @@ function render(){
     items = items.filter(d => d.city === cityVal);
   }
   if(q){
-    items = items.filter(d =>
-      d.name.toLowerCase().includes(q) || d.location.toLowerCase().includes(q)
-    );
+    const terms = q.split(/\s+/).filter(Boolean);
+    items = items.filter(d => {
+      const hay = [d.name, d.location, d.city, d.thickness, d.radius, d.bake, d.base, d.chocolate, d.comments, d.score]
+        .map(v => v == null ? '' : String(v)).join(' ').toLowerCase();
+      return terms.every(t => hay.includes(t));
+    });
   }
   if(sortMode === 'score-desc') items.sort((a,b)=>b.score-a.score);
   if(sortMode === 'score-asc') items.sort((a,b)=>a.score-b.score);
