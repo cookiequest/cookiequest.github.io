@@ -470,11 +470,21 @@ window.takeMeThere = function(lat, lon, btn){
 
 // ---- map ----
 function nameTip(n){ const s = document.createElement('span'); s.textContent = n; return s; }
-const map = L.map('map', {zoomControl:true}).setView([30, -50], 3);
+const map = L.map('map', {zoomControl:true, maxBounds:[[-85,-180],[85,180]], maxBoundsViscosity:1.0, worldCopyJump:false}).setView([30, -50], 3);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  maxZoom:19
+  maxZoom:19, noWrap:true, bounds:[[-85,-180],[85,180]]
 }).addTo(map);
+
+// One world only: no endless sideways scrolling, and no zooming out past the whole globe.
+const WORLD = [[-85,-180],[85,180]];
+function fitWorld(){
+  if(!map.getSize().x || !map.getSize().y) return;
+  map.setMinZoom(Math.max(1, map.getBoundsZoom(WORLD, true)));
+}
+map.whenReady(fitWorld);
+window.addEventListener('resize', fitWorld);
+
 
 let markerLayer = L.layerGroup().addTo(map);
 
@@ -647,6 +657,12 @@ if(drawerHandle){
     setListOpen(!document.body.classList.contains('list-open'));
   });
 }
+// On desktop, typing in the search box opens the list panel so results show right away.
+searchBox.addEventListener('input', () => {
+  if(searchBox.value.trim() && window.matchMedia('(min-width:861px)').matches && !document.body.classList.contains('list-open')){
+    setListOpen(true);
+  }
+});
 const sideTab = document.getElementById('sideTab');
 if(sideTab) sideTab.addEventListener('click', () => setListOpen(!document.body.classList.contains('list-open')));
 const drawerClose = document.getElementById('drawerClose');
