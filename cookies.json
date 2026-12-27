@@ -1228,5 +1228,20 @@
   "lat": 25.801476,
   "lon": -80.203268,
   "id": "nmy54jze2yi"
+ },
+ {
+  "name": "Mantarraya Cafe",
+  "location": "Mantarraya Cafe, Costa Rica",
+  "city": "Santa Teresa, Costa Rica",
+  "score": 6,
+  "thickness": "A thicc boi",
+  "radius": "Very small",
+  "bake": "Dense",
+  "base": "Taste is good, but too dense",
+  "chocolate": "Chocolate is amazing",
+  "comments": "Wasn’t the cookie I expected but pretty good all things considered. I probably would not purchase again if I was craving a cookie.",
+  "lat": 10.557939,
+  "lon": -84.458985,
+  "id": "nmy54o31dx0"
  }
 ]
